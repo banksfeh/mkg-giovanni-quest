@@ -85,14 +85,20 @@ $v = function (string $file) { return $file . '?v=' . filemtime(__DIR__ . '/' . 
     <?= video_card($videos['npcs'], 'Onde fica cada NPC', 'O caminho até os dez NPCs da quest.') ?>
 
     <h3 class="block-title" data-reveal>Escolha o clã</h3>
-    <p class="block-sub" data-reveal>Clique num clã pra ver coordenadas, rota, o time do NPC e os pokes que a gente usa contra cada um.</p>
+    <p class="block-sub" data-reveal>Clique num clã pra ver coordenadas, rota, o time do NPC e os pokes que a gente usa contra cada um. Use o ✓ no canto pra marcar os que você já fez.</p>
+    <p class="clan-progress" data-reveal><span class="clan-progress-bar" aria-hidden="true"><span></span></span><strong class="clan-count">0/<?= count($clans) ?></strong> clãs feitos</p>
     <div class="clan-grid" role="tablist" aria-label="Clãs">
         <?php foreach ($clans as $i => $clan): $id = strtolower($clan['name']); ?>
-            <button type="button" role="tab" class="clan-card tilt" id="tab-<?= $id ?>" aria-controls="npc-<?= $id ?>"
-                    aria-selected="<?= $i === 0 ? 'true' : 'false' ?>" style="--c: <?= e($clan['color']) ?>; --d: <?= $i * 40 ?>ms" data-reveal>
-                <img src="<?= img($id . '.png') ?>" alt="" width="40" height="40">
-                <span><?= e($clan['name']) ?></span>
-            </button>
+            <div class="clan-cell" role="presentation" data-clan-cell="<?= $id ?>" style="--c: <?= e($clan['color']) ?>; --d: <?= $i * 40 ?>ms" data-reveal>
+                <button type="button" role="tab" class="clan-card tilt" id="tab-<?= $id ?>" aria-controls="npc-<?= $id ?>"
+                        aria-selected="<?= $i === 0 ? 'true' : 'false' ?>">
+                    <img src="<?= img($id . '.png') ?>" alt="" width="40" height="40">
+                    <span><?= e($clan['name']) ?></span>
+                </button>
+                <button type="button" class="clan-tick" data-clan="<?= $id ?>" aria-pressed="false" aria-label="Marcar <?= e($clan['name']) ?> como feito" title="Marcar como feito">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                </button>
+            </div>
         <?php endforeach; ?>
     </div>
 
@@ -111,6 +117,10 @@ $v = function (string $file) { return $file . '?v=' . filemtime(__DIR__ . '/' . 
                 <?php if (!empty($clan['screenshot'])): ?>
                     <a class="link" href="<?= e($clan['screenshot']) ?>" target="_blank" rel="noreferrer">Ver print da rota ↗</a>
                 <?php endif; ?>
+                <button type="button" class="clan-done-btn" data-clan="<?= $id ?>" aria-pressed="false">
+                    <span class="clan-done-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                    <span class="clan-done-label">Marcar como feito</span>
+                </button>
             </div>
             <div class="npc-fight">
                 <p class="npc-fight-head"><span>Poke do NPC</span><span>Quem a MKG manda</span></p>

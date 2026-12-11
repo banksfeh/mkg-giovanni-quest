@@ -7,7 +7,7 @@
     <meta name="description" content="Guia do clã MKG para a Giovanni’s Return Quest no PokeXGames: os dez NPCs, as dungeons do Mt. Silver, a Liga de Johto, o Celebi e o QG da Rocket.">
     <title>Giovanni’s Return Quest · Guia MKG</title>
     <link rel="icon" type="image/svg+xml" href="assets/img/mkg-logo.svg">
-    <link rel="stylesheet" href="assets/css/style.css?v=1797023110">
+    <link rel="stylesheet" href="assets/css/style.css?v=1797026449">
 </head>
 <body>
 <a class="skip-link" href="#parte-1">Pular para o guia</a>
@@ -111,58 +111,109 @@
     </article>
     
     <h3 class="block-title" data-reveal>Escolha o clã</h3>
-    <p class="block-sub" data-reveal>Clique num clã pra ver coordenadas, rota, o time do NPC e os pokes que a gente usa contra cada um.</p>
+    <p class="block-sub" data-reveal>Clique num clã pra ver coordenadas, rota, o time do NPC e os pokes que a gente usa contra cada um. Use o ✓ no canto pra marcar os que você já fez.</p>
+    <p class="clan-progress" data-reveal><span class="clan-progress-bar" aria-hidden="true"><span></span></span><strong class="clan-count">0/10</strong> clãs feitos</p>
     <div class="clan-grid" role="tablist" aria-label="Clãs">
-                    <button type="button" role="tab" class="clan-card tilt" id="tab-volcanic" aria-controls="npc-volcanic"
-                    aria-selected="true" style="--c: #e33743; --d: 0ms" data-reveal>
-                <img src="assets/img/volcanic.png" alt="" width="40" height="40">
-                <span>Volcanic</span>
-            </button>
-                    <button type="button" role="tab" class="clan-card tilt" id="tab-orebound" aria-controls="npc-orebound"
-                    aria-selected="false" style="--c: #d8ad7b; --d: 40ms" data-reveal>
-                <img src="assets/img/orebound.png" alt="" width="40" height="40">
-                <span>Orebound</span>
-            </button>
-                    <button type="button" role="tab" class="clan-card tilt" id="tab-psycraft" aria-controls="npc-psycraft"
-                    aria-selected="false" style="--c: #f69bd4; --d: 80ms" data-reveal>
-                <img src="assets/img/psycraft.png" alt="" width="40" height="40">
-                <span>Psycraft</span>
-            </button>
-                    <button type="button" role="tab" class="clan-card tilt" id="tab-raibolt" aria-controls="npc-raibolt"
-                    aria-selected="false" style="--c: #ffd54f; --d: 120ms" data-reveal>
-                <img src="assets/img/raibolt.png" alt="" width="40" height="40">
-                <span>Raibolt</span>
-            </button>
-                    <button type="button" role="tab" class="clan-card tilt" id="tab-wingeon" aria-controls="npc-wingeon"
-                    aria-selected="false" style="--c: #82d6f5; --d: 160ms" data-reveal>
-                <img src="assets/img/wingeon.png" alt="" width="40" height="40">
-                <span>Wingeon</span>
-            </button>
-                    <button type="button" role="tab" class="clan-card tilt" id="tab-naturia" aria-controls="npc-naturia"
-                    aria-selected="false" style="--c: #83dd89; --d: 200ms" data-reveal>
-                <img src="assets/img/naturia.png" alt="" width="40" height="40">
-                <span>Naturia</span>
-            </button>
-                    <button type="button" role="tab" class="clan-card tilt" id="tab-ironhard" aria-controls="npc-ironhard"
-                    aria-selected="false" style="--c: #b7c5d9; --d: 240ms" data-reveal>
-                <img src="assets/img/ironhard.png" alt="" width="40" height="40">
-                <span>Ironhard</span>
-            </button>
-                    <button type="button" role="tab" class="clan-card tilt" id="tab-malefic" aria-controls="npc-malefic"
-                    aria-selected="false" style="--c: #bc9ef4; --d: 280ms" data-reveal>
-                <img src="assets/img/malefic.png" alt="" width="40" height="40">
-                <span>Malefic</span>
-            </button>
-                    <button type="button" role="tab" class="clan-card tilt" id="tab-seavell" aria-controls="npc-seavell"
-                    aria-selected="false" style="--c: #79bcff; --d: 320ms" data-reveal>
-                <img src="assets/img/seavell.png" alt="" width="40" height="40">
-                <span>Seavell</span>
-            </button>
-                    <button type="button" role="tab" class="clan-card tilt" id="tab-gardestrike" aria-controls="npc-gardestrike"
-                    aria-selected="false" style="--c: #f3a177; --d: 360ms" data-reveal>
-                <img src="assets/img/gardestrike.png" alt="" width="40" height="40">
-                <span>Gardestrike</span>
-            </button>
+                    <div class="clan-cell" role="presentation" data-clan-cell="volcanic" style="--c: #e33743; --d: 0ms" data-reveal>
+                <button type="button" role="tab" class="clan-card tilt" id="tab-volcanic" aria-controls="npc-volcanic"
+                        aria-selected="true">
+                    <img src="assets/img/volcanic.png" alt="" width="40" height="40">
+                    <span>Volcanic</span>
+                </button>
+                <button type="button" class="clan-tick" data-clan="volcanic" aria-pressed="false" aria-label="Marcar Volcanic como feito" title="Marcar como feito">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                </button>
+            </div>
+                    <div class="clan-cell" role="presentation" data-clan-cell="orebound" style="--c: #d8ad7b; --d: 40ms" data-reveal>
+                <button type="button" role="tab" class="clan-card tilt" id="tab-orebound" aria-controls="npc-orebound"
+                        aria-selected="false">
+                    <img src="assets/img/orebound.png" alt="" width="40" height="40">
+                    <span>Orebound</span>
+                </button>
+                <button type="button" class="clan-tick" data-clan="orebound" aria-pressed="false" aria-label="Marcar Orebound como feito" title="Marcar como feito">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                </button>
+            </div>
+                    <div class="clan-cell" role="presentation" data-clan-cell="psycraft" style="--c: #f69bd4; --d: 80ms" data-reveal>
+                <button type="button" role="tab" class="clan-card tilt" id="tab-psycraft" aria-controls="npc-psycraft"
+                        aria-selected="false">
+                    <img src="assets/img/psycraft.png" alt="" width="40" height="40">
+                    <span>Psycraft</span>
+                </button>
+                <button type="button" class="clan-tick" data-clan="psycraft" aria-pressed="false" aria-label="Marcar Psycraft como feito" title="Marcar como feito">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                </button>
+            </div>
+                    <div class="clan-cell" role="presentation" data-clan-cell="raibolt" style="--c: #ffd54f; --d: 120ms" data-reveal>
+                <button type="button" role="tab" class="clan-card tilt" id="tab-raibolt" aria-controls="npc-raibolt"
+                        aria-selected="false">
+                    <img src="assets/img/raibolt.png" alt="" width="40" height="40">
+                    <span>Raibolt</span>
+                </button>
+                <button type="button" class="clan-tick" data-clan="raibolt" aria-pressed="false" aria-label="Marcar Raibolt como feito" title="Marcar como feito">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                </button>
+            </div>
+                    <div class="clan-cell" role="presentation" data-clan-cell="wingeon" style="--c: #82d6f5; --d: 160ms" data-reveal>
+                <button type="button" role="tab" class="clan-card tilt" id="tab-wingeon" aria-controls="npc-wingeon"
+                        aria-selected="false">
+                    <img src="assets/img/wingeon.png" alt="" width="40" height="40">
+                    <span>Wingeon</span>
+                </button>
+                <button type="button" class="clan-tick" data-clan="wingeon" aria-pressed="false" aria-label="Marcar Wingeon como feito" title="Marcar como feito">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                </button>
+            </div>
+                    <div class="clan-cell" role="presentation" data-clan-cell="naturia" style="--c: #83dd89; --d: 200ms" data-reveal>
+                <button type="button" role="tab" class="clan-card tilt" id="tab-naturia" aria-controls="npc-naturia"
+                        aria-selected="false">
+                    <img src="assets/img/naturia.png" alt="" width="40" height="40">
+                    <span>Naturia</span>
+                </button>
+                <button type="button" class="clan-tick" data-clan="naturia" aria-pressed="false" aria-label="Marcar Naturia como feito" title="Marcar como feito">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                </button>
+            </div>
+                    <div class="clan-cell" role="presentation" data-clan-cell="ironhard" style="--c: #b7c5d9; --d: 240ms" data-reveal>
+                <button type="button" role="tab" class="clan-card tilt" id="tab-ironhard" aria-controls="npc-ironhard"
+                        aria-selected="false">
+                    <img src="assets/img/ironhard.png" alt="" width="40" height="40">
+                    <span>Ironhard</span>
+                </button>
+                <button type="button" class="clan-tick" data-clan="ironhard" aria-pressed="false" aria-label="Marcar Ironhard como feito" title="Marcar como feito">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                </button>
+            </div>
+                    <div class="clan-cell" role="presentation" data-clan-cell="malefic" style="--c: #bc9ef4; --d: 280ms" data-reveal>
+                <button type="button" role="tab" class="clan-card tilt" id="tab-malefic" aria-controls="npc-malefic"
+                        aria-selected="false">
+                    <img src="assets/img/malefic.png" alt="" width="40" height="40">
+                    <span>Malefic</span>
+                </button>
+                <button type="button" class="clan-tick" data-clan="malefic" aria-pressed="false" aria-label="Marcar Malefic como feito" title="Marcar como feito">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                </button>
+            </div>
+                    <div class="clan-cell" role="presentation" data-clan-cell="seavell" style="--c: #79bcff; --d: 320ms" data-reveal>
+                <button type="button" role="tab" class="clan-card tilt" id="tab-seavell" aria-controls="npc-seavell"
+                        aria-selected="false">
+                    <img src="assets/img/seavell.png" alt="" width="40" height="40">
+                    <span>Seavell</span>
+                </button>
+                <button type="button" class="clan-tick" data-clan="seavell" aria-pressed="false" aria-label="Marcar Seavell como feito" title="Marcar como feito">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                </button>
+            </div>
+                    <div class="clan-cell" role="presentation" data-clan-cell="gardestrike" style="--c: #f3a177; --d: 360ms" data-reveal>
+                <button type="button" role="tab" class="clan-card tilt" id="tab-gardestrike" aria-controls="npc-gardestrike"
+                        aria-selected="false">
+                    <img src="assets/img/gardestrike.png" alt="" width="40" height="40">
+                    <span>Gardestrike</span>
+                </button>
+                <button type="button" class="clan-tick" data-clan="gardestrike" aria-pressed="false" aria-label="Marcar Gardestrike como feito" title="Marcar como feito">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                </button>
+            </div>
             </div>
 
     <div class="npc-stage">
@@ -174,7 +225,11 @@
                 <ol class="route">
                                             <li><span class="route-step">1</span><div><button type="button" class="coord" data-copy="3132, 30306, 11" aria-label="Copiar coordenadas 3132, 30306, 11"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="coord-text">3132, 30306, 11</span><span class="coord-action">copiar</span></button></div></li>
                                     </ol>
-                            </div>
+                                <button type="button" class="clan-done-btn" data-clan="volcanic" aria-pressed="false">
+                    <span class="clan-done-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                    <span class="clan-done-label">Marcar como feito</span>
+                </button>
+            </div>
             <div class="npc-fight">
                 <p class="npc-fight-head"><span>Poke do NPC</span><span>Quem a MKG manda</span></p>
                 <ul class="npc-team">
@@ -219,7 +274,11 @@
                 <ol class="route">
                                             <li><span class="route-step">1</span><div><button type="button" class="coord" data-copy="3618, 30065, 9" aria-label="Copiar coordenadas 3618, 30065, 9"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="coord-text">3618, 30065, 9</span><span class="coord-action">copiar</span></button></div></li>
                                     </ol>
-                            </div>
+                                <button type="button" class="clan-done-btn" data-clan="orebound" aria-pressed="false">
+                    <span class="clan-done-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                    <span class="clan-done-label">Marcar como feito</span>
+                </button>
+            </div>
             <div class="npc-fight">
                 <p class="npc-fight-head"><span>Poke do NPC</span><span>Quem a MKG manda</span></p>
                 <ul class="npc-team">
@@ -264,7 +323,11 @@
                 <ol class="route">
                                             <li><span class="route-step">1</span><div><button type="button" class="coord" data-copy="2897, 30517, 9" aria-label="Copiar coordenadas 2897, 30517, 9"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="coord-text">2897, 30517, 9</span><span class="coord-action">copiar</span></button></div></li>
                                     </ol>
-                            </div>
+                                <button type="button" class="clan-done-btn" data-clan="psycraft" aria-pressed="false">
+                    <span class="clan-done-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                    <span class="clan-done-label">Marcar como feito</span>
+                </button>
+            </div>
             <div class="npc-fight">
                 <p class="npc-fight-head"><span>Poke do NPC</span><span>Quem a MKG manda</span></p>
                 <ul class="npc-team">
@@ -310,7 +373,11 @@
                                             <li><span class="route-step">1</span><div><button type="button" class="coord" data-copy="2641, 30362, 6" aria-label="Copiar coordenadas 2641, 30362, 6"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="coord-text">2641, 30362, 6</span><span class="coord-action">copiar</span></button><p>Dentro do Farol de Olivine. Clique com o botão direito na porta.</p></div></li>
                                     </ol>
                                     <a class="link" href="https://prnt.sc/jpBY6x2QU6Dm" target="_blank" rel="noreferrer">Ver print da rota ↗</a>
-                            </div>
+                                <button type="button" class="clan-done-btn" data-clan="raibolt" aria-pressed="false">
+                    <span class="clan-done-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                    <span class="clan-done-label">Marcar como feito</span>
+                </button>
+            </div>
             <div class="npc-fight">
                 <p class="npc-fight-head"><span>Poke do NPC</span><span>Quem a MKG manda</span></p>
                 <ul class="npc-team">
@@ -355,7 +422,11 @@
                 <ol class="route">
                                             <li><span class="route-step">1</span><div><button type="button" class="coord" data-copy="3546, 30009, 3" aria-label="Copiar coordenadas 3546, 30009, 3"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="coord-text">3546, 30009, 3</span><span class="coord-action">copiar</span></button></div></li>
                                     </ol>
-                            </div>
+                                <button type="button" class="clan-done-btn" data-clan="wingeon" aria-pressed="false">
+                    <span class="clan-done-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                    <span class="clan-done-label">Marcar como feito</span>
+                </button>
+            </div>
             <div class="npc-fight">
                 <p class="npc-fight-head"><span>Poke do NPC</span><span>Quem a MKG manda</span></p>
                 <ul class="npc-team">
@@ -401,7 +472,11 @@
                                             <li><span class="route-step">1</span><div><button type="button" class="coord" data-copy="2397, 30052, 9" aria-label="Copiar coordenadas 2397, 30052, 9"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="coord-text">2397, 30052, 9</span><span class="coord-action">copiar</span></button><p>Na entrada da cachoeira.</p></div></li>
                                     </ol>
                                     <a class="link" href="https://prnt.sc/bWaeISA0Abpn" target="_blank" rel="noreferrer">Ver print da rota ↗</a>
-                            </div>
+                                <button type="button" class="clan-done-btn" data-clan="naturia" aria-pressed="false">
+                    <span class="clan-done-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                    <span class="clan-done-label">Marcar como feito</span>
+                </button>
+            </div>
             <div class="npc-fight">
                 <p class="npc-fight-head"><span>Poke do NPC</span><span>Quem a MKG manda</span></p>
                 <ul class="npc-team">
@@ -446,7 +521,11 @@
                 <ol class="route">
                                             <li><span class="route-step">1</span><div><button type="button" class="coord" data-copy="2548, 30900, 8" aria-label="Copiar coordenadas 2548, 30900, 8"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="coord-text">2548, 30900, 8</span><span class="coord-action">copiar</span></button><p>No buraco da caverna de Aggron.</p></div></li>
                                     </ol>
-                            </div>
+                                <button type="button" class="clan-done-btn" data-clan="ironhard" aria-pressed="false">
+                    <span class="clan-done-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                    <span class="clan-done-label">Marcar como feito</span>
+                </button>
+            </div>
             <div class="npc-fight">
                 <p class="npc-fight-head"><span>Poke do NPC</span><span>Quem a MKG manda</span></p>
                 <ul class="npc-team">
@@ -491,7 +570,11 @@
                 <ol class="route">
                                             <li><span class="route-step">1</span><div><button type="button" class="coord" data-copy="2626, 31330, 10" aria-label="Copiar coordenadas 2626, 31330, 10"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="coord-text">2626, 31330, 10</span><span class="coord-action">copiar</span></button></div></li>
                                     </ol>
-                            </div>
+                                <button type="button" class="clan-done-btn" data-clan="malefic" aria-pressed="false">
+                    <span class="clan-done-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                    <span class="clan-done-label">Marcar como feito</span>
+                </button>
+            </div>
             <div class="npc-fight">
                 <p class="npc-fight-head"><span>Poke do NPC</span><span>Quem a MKG manda</span></p>
                 <ul class="npc-team">
@@ -537,7 +620,11 @@
                                             <li><span class="route-step">1</span><div><button type="button" class="coord" data-copy="3356, 29970, 9" aria-label="Copiar coordenadas 3356, 29970, 9"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="coord-text">3356, 29970, 9</span><span class="coord-action">copiar</span></button><p>Use Cut na entrada.</p></div></li>
                                             <li><span class="route-step">2</span><div><button type="button" class="coord" data-copy="3373, 30013, 7" aria-label="Copiar coordenadas 3373, 30013, 7"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="coord-text">3373, 30013, 7</span><span class="coord-action">copiar</span></button><p>Depois, siga até o NPC.</p></div></li>
                                     </ol>
-                            </div>
+                                <button type="button" class="clan-done-btn" data-clan="seavell" aria-pressed="false">
+                    <span class="clan-done-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                    <span class="clan-done-label">Marcar como feito</span>
+                </button>
+            </div>
             <div class="npc-fight">
                 <p class="npc-fight-head"><span>Poke do NPC</span><span>Quem a MKG manda</span></p>
                 <ul class="npc-team">
@@ -582,7 +669,11 @@
                 <ol class="route">
                                             <li><span class="route-step">1</span><div><button type="button" class="coord" data-copy="2328, 30446, 5" aria-label="Copiar coordenadas 2328, 30446, 5"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="coord-text">2328, 30446, 5</span><span class="coord-action">copiar</span></button><p>Dentro do Safari de Johto.</p></div></li>
                                     </ol>
-                            </div>
+                                <button type="button" class="clan-done-btn" data-clan="gardestrike" aria-pressed="false">
+                    <span class="clan-done-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                    <span class="clan-done-label">Marcar como feito</span>
+                </button>
+            </div>
             <div class="npc-fight">
                 <p class="npc-fight-head"><span>Poke do NPC</span><span>Quem a MKG manda</span></p>
                 <ul class="npc-team">
@@ -1971,6 +2062,6 @@
 
 <div class="toast" role="status" aria-live="polite"></div>
 <canvas class="confetti" aria-hidden="true"></canvas>
-<script src="assets/js/app.js?v=1797022636"></script>
+<script src="assets/js/app.js?v=1797026457"></script>
 </body>
 </html>

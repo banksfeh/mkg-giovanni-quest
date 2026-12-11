@@ -310,7 +310,48 @@
             showToast(n === total ? '🏆 Quest zerada! Orgulho da MKG.' : '✔ Etapa concluída: ' + n + '/' + total);
         }
     });
-    $('[data-reset]').addEventListener('click', function () { done = {}; save(); render(); showToast('Progresso zerado.'); });
+    /* ---- Clãs feitos na Parte 01 (salvo separado) ---- */
+    var CLAN_KEY = 'mkg-giovanni-clans';
+    var clanCells = $$('[data-clan-cell]'), clansDone = {};
+    try { clansDone = JSON.parse(localStorage.getItem(CLAN_KEY)) || {}; } catch (e) { clansDone = {}; }
+    function renderClans() {
+        var n = 0;
+        clanCells.forEach(function (c) {
+            var id = c.getAttribute('data-clan-cell'), on = !!clansDone[id];
+            if (on) n++;
+            c.classList.toggle('is-done', on);
+        });
+        $$('[data-clan]').forEach(function (b) {
+            var id = b.getAttribute('data-clan'), on = !!clansDone[id];
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            var lbl = $('.clan-done-label', b);
+            if (lbl) lbl.textContent = on ? 'Feito!' : 'Marcar como feito';
+        });
+        var cnt = $('.clan-count');
+        if (cnt) cnt.textContent = n + '/' + clanCells.length;
+        var bar = $('.clan-progress-bar span');
+        if (bar) bar.style.setProperty('--cp', clanCells.length ? n / clanCells.length : 0);
+        return n;
+    }
+    document.addEventListener('click', function (ev) {
+        var b = ev.target.closest('[data-clan]');
+        if (!b) return;
+        var id = b.getAttribute('data-clan');
+        clansDone[id] = !clansDone[id];
+        try { localStorage.setItem(CLAN_KEY, JSON.stringify(clansDone)); } catch (e) { /* modo privado */ }
+        var n = renderClans();
+        if (clansDone[id]) {
+            burstFrom(b, n === clanCells.length ? 120 : 30);
+            showToast(n === clanCells.length ? '🏆 Os 10 clãs foram! Pode marcar a Parte 01.' : '✔ Clã concluído: ' + n + '/' + clanCells.length);
+        }
+    });
+    renderClans();
+
+    $('[data-reset]').addEventListener('click', function () {
+        done = {}; save(); render();
+        clansDone = {}; try { localStorage.removeItem(CLAN_KEY); } catch (e) { /* modo privado */ } renderClans();
+        showToast('Progresso zerado.');
+    });
     render();
 
     /* ================= Gaveta ================= */

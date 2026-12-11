@@ -551,3 +551,23 @@ html:has(.player[open]) { overflow: hidden; }
 .part.offscreen *, .hero.offscreen * { animation-play-state: paused !important; }
 .dungeon-loc + .steps { margin-top: 14px; }
 .speed-row + .speed-row { margin-top: 10px; }
+
+/* ---------- Clãs feitos (Parte 01) ---------- */
+.clan-progress { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; }
+.clan-progress strong { font-family: var(--display); color: #bbf7d0; font-size: 16px; }
+.clan-progress-bar { position: relative; flex: 0 1 220px; height: 6px; border-radius: 99px; background: #ffffff12; overflow: hidden; }
+.clan-progress-bar span { position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--cp, 0)); background: linear-gradient(90deg, #4ade80, var(--cyan)); box-shadow: 0 0 12px #4ade80; transition: transform .5s var(--ease); }
+.clan-cell { position: relative; display: grid; min-width: 0; }
+.clan-tick { position: absolute; top: 8px; right: 8px; z-index: 2; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border-radius: 50%;
+    border: 1.5px solid var(--line); background: #0b0a14cc; color: transparent; cursor: pointer; transition: transform .3s var(--spring), background .2s, border-color .2s, color .2s; }
+.clan-tick:hover { border-color: #4ade80; color: #4ade8099; transform: scale(1.12); }
+.clan-tick[aria-pressed="true"] { border-color: #4ade80; background: #4ade80; color: #06210f; box-shadow: 0 0 14px #4ade8099; animation: pop .4s var(--spring); }
+.clan-cell.is-done .clan-card { border-color: #4ade8055; background: linear-gradient(180deg, #4ade800f, var(--surface)); }
+.clan-cell.is-done .clan-card > span { color: #bbf7d0; }
+.clan-cell.is-done .clan-card[aria-selected="true"] { border-color: var(--c); }
+.clan-done-btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 8px 14px 8px 8px; border: 1px solid var(--line-soft); border-radius: 12px;
+    background: var(--surface); color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
+.clan-done-btn:hover { border-color: #4ade80; color: var(--text); }
+.clan-done-box { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid var(--line); color: transparent; transition: background .2s, color .2s, border-color .2s; }
+.clan-done-btn[aria-pressed="true"] { border-color: #4ade8066; background: #4ade8012; color: #bbf7d0; }
+.clan-done-btn[aria-pressed="true"] .clan-done-box { background: #4ade80; border-color: #4ade80; color: #06210f; }
