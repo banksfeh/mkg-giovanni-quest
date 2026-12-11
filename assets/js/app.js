@@ -310,46 +310,55 @@
             showToast(n === total ? '🏆 Quest zerada! Orgulho da MKG.' : '✔ Etapa concluída: ' + n + '/' + total);
         }
     });
-    /* ---- Clãs feitos na Parte 01 (salvo separado) ---- */
-    var CLAN_KEY = 'mkg-giovanni-clans';
-    var clanCells = $$('[data-clan-cell]'), clansDone = {};
-    try { clansDone = JSON.parse(localStorage.getItem(CLAN_KEY)) || {}; } catch (e) { clansDone = {}; }
-    function renderClans() {
-        var n = 0;
-        clanCells.forEach(function (c) {
-            var id = c.getAttribute('data-clan-cell'), on = !!clansDone[id];
-            if (on) n++;
+    /* ---- Marcação de clãs (Parte 01) e dungeons dos labs (Parte 07), salvos separado ---- */
+    var TICK_GROUPS = {
+        clans: { key: 'mkg-giovanni-clans', label: 'Clã concluído', all: '🏆 Os 10 clãs foram! Pode marcar a Parte 01.' },
+        labs:  { key: 'mkg-giovanni-labs',  label: 'Dungeon concluída', all: '🏆 As 10 dungeons dos clãs foram! Pode marcar a Parte 07.' }
+    };
+    var ticks = {};
+    Object.keys(TICK_GROUPS).forEach(function (g) {
+        try { ticks[g] = JSON.parse(localStorage.getItem(TICK_GROUPS[g].key)) || {}; } catch (e) { ticks[g] = {}; }
+    });
+    function saveTicks(g) { try { localStorage.setItem(TICK_GROUPS[g].key, JSON.stringify(ticks[g])); } catch (e) { /* modo privado */ } }
+    function tickParts(v) { var i = v.indexOf(':'); return [v.slice(0, i), v.slice(i + 1)]; }
+    function renderTicks() {
+        var stats = {};
+        Object.keys(TICK_GROUPS).forEach(function (g) { stats[g] = { n: 0, total: 0 }; });
+        $$('[data-tick-cell]').forEach(function (c) {
+            var p = tickParts(c.getAttribute('data-tick-cell')), on = !!(ticks[p[0]] || {})[p[1]];
+            if (!stats[p[0]]) return;
+            stats[p[0]].total++; if (on) stats[p[0]].n++;
             c.classList.toggle('is-done', on);
         });
-        $$('[data-clan]').forEach(function (b) {
-            var id = b.getAttribute('data-clan'), on = !!clansDone[id];
+        $$('[data-tick]').forEach(function (b) {
+            var p = tickParts(b.getAttribute('data-tick')), on = !!(ticks[p[0]] || {})[p[1]];
             b.setAttribute('aria-pressed', on ? 'true' : 'false');
             var lbl = $('.clan-done-label', b);
             if (lbl) lbl.textContent = on ? 'Feito!' : 'Marcar como feito';
         });
-        var cnt = $('.clan-count');
-        if (cnt) cnt.textContent = n + '/' + clanCells.length;
-        var bar = $('.clan-progress-bar span');
-        if (bar) bar.style.setProperty('--cp', clanCells.length ? n / clanCells.length : 0);
-        return n;
+        $$('[data-tick-count]').forEach(function (el) { var s = stats[el.getAttribute('data-tick-count')]; if (s) el.textContent = s.n + '/' + s.total; });
+        $$('[data-tick-bar]').forEach(function (el) { var s = stats[el.getAttribute('data-tick-bar')]; if (s) el.style.setProperty('--cp', s.total ? s.n / s.total : 0); });
+        return stats;
     }
     document.addEventListener('click', function (ev) {
-        var b = ev.target.closest('[data-clan]');
+        var b = ev.target.closest('[data-tick]');
         if (!b) return;
-        var id = b.getAttribute('data-clan');
-        clansDone[id] = !clansDone[id];
-        try { localStorage.setItem(CLAN_KEY, JSON.stringify(clansDone)); } catch (e) { /* modo privado */ }
-        var n = renderClans();
-        if (clansDone[id]) {
-            burstFrom(b, n === clanCells.length ? 120 : 30);
-            showToast(n === clanCells.length ? '🏆 Os 10 clãs foram! Pode marcar a Parte 01.' : '✔ Clã concluído: ' + n + '/' + clanCells.length);
+        ev.preventDefault();
+        var p = tickParts(b.getAttribute('data-tick')), g = p[0], id = p[1], cfg = TICK_GROUPS[g];
+        if (!cfg) return;
+        ticks[g][id] = !ticks[g][id];
+        saveTicks(g);
+        var s = renderTicks()[g];
+        if (ticks[g][id]) {
+            burstFrom(b, s.n === s.total ? 120 : 30);
+            showToast(s.n === s.total ? cfg.all : '✔ ' + cfg.label + ': ' + s.n + '/' + s.total);
         }
     });
-    renderClans();
+    renderTicks();
 
     $('[data-reset]').addEventListener('click', function () {
         done = {}; save(); render();
-        clansDone = {}; try { localStorage.removeItem(CLAN_KEY); } catch (e) { /* modo privado */ } renderClans();
+        Object.keys(TICK_GROUPS).forEach(function (g) { ticks[g] = {}; saveTicks(g); }); renderTicks();
         showToast('Progresso zerado.');
     });
     render();

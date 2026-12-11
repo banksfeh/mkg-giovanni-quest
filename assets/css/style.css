@@ -571,3 +571,9 @@ html:has(.player[open]) { overflow: hidden; }
 .clan-done-box { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid var(--line); color: transparent; transition: background .2s, color .2s, border-color .2s; }
 .clan-done-btn[aria-pressed="true"] { border-color: #4ade8066; background: #4ade8012; color: #bbf7d0; }
 .clan-done-btn[aria-pressed="true"] .clan-done-box { background: #4ade80; border-color: #4ade80; color: #06210f; }
+/* ---------- Dungeons dos labs feitas (Parte 07) ---------- */
+.lab-speed { position: relative; }
+.lab-card.is-done { border-color: #4ade8055; border-bottom-color: #4ade80; }
+.lab-card.is-done .lab-speed { background: linear-gradient(180deg, #4ade800d, transparent); }
+.lab-card.is-done .lab-speed-label { color: #86efac; }
+.part > .clan-progress + .lab-grid, .part > .clan-progress + .clan-grid { margin-top: 16px !important; }
