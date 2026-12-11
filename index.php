@@ -57,12 +57,6 @@ $v = function (string $file) { return $file . '?v=' . filemtime(__DIR__ . '/' . 
                 <button type="button" class="btn btn-ghost magnetic" data-video="<?= e($site['trailer']) ?>" data-title="Trailer da quest">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Ver o trailer</button>
             </div>
-            <ul class="hero-stats">
-                <li><strong data-count="10">0</strong><span>partes</span></li>
-                <li><strong data-count="10">0</strong><span>NPCs de clã</span></li>
-                <li><strong data-count="4">0</strong><span>dungeons</span></li>
-                <li><strong data-count="40" data-suffix="KK">0</strong><span>de XP no final</span></li>
-            </ul>
         </div>
         <div class="hero-orbit" aria-hidden="true">
             <div class="orbit-core"><img src="<?= img('mkg-logo.svg') ?>" alt=""></div>
@@ -513,17 +507,27 @@ foreach ($laterParts as $part): $n = $part['number']; $nn = str_pad((string) $n,
         </div>
     <?php endif; ?>
     <?php if (!empty($part['labs'])): ?>
-        <h3 class="block-title" data-reveal>VOD por laboratório</h3>
+        <h3 class="block-title" data-reveal>VOD e speedster por laboratório</h3>
+        <p class="block-sub" data-reveal>Clique no clã pra abrir o VOD no ponto certo. Embaixo, o speedster que a MKG indica pra cada lab.</p>
         <ul class="lab-grid">
-            <?php foreach ($part['labs'] as $i => [$clanName, $vodKey, $time]):
+            <?php foreach ($part['labs'] as $i => [$clanName, $vodKey, $time, $speed]):
                 $clanColor = '#a855f7';
                 foreach ($clans as $c) if ($c['name'] === $clanName) $clanColor = $c['color']; ?>
-                <li data-reveal style="--d: <?= $i * 40 ?>ms">
-                    <a class="lab tilt" href="<?= e(twitch_vod($vods[$vodKey], $time)) ?>" target="_blank" rel="noreferrer" style="--c: <?= e($clanColor) ?>">
+                <li class="lab-card tilt" data-reveal style="--d: <?= $i * 40 ?>ms; --c: <?= e($clanColor) ?>">
+                    <a class="lab" href="<?= e(twitch_vod($vods[$vodKey], $time)) ?>" target="_blank" rel="noreferrer">
                         <img src="<?= img(strtolower($clanName) . '.png') ?>" alt="" width="30" height="30">
                         <span><strong><?= e($clanName) ?></strong><small><?= e($time) ?></small></span>
                         <span class="lab-arrow" aria-hidden="true">↗</span>
                     </a>
+                    <div class="lab-speed">
+                        <p class="lab-speed-label">Speedster</p>
+                        <div class="lab-speed-row">
+                            <?php foreach ($speed as $k => [$pName, $pSlug]): ?>
+                                <?php if ($k > 0): ?><span class="lab-or">ou</span><?php endif; ?>
+                                <figure class="lab-mon"><?= big_sprite($pName, $pSlug, 'xs') ?><figcaption><?= e($pName) ?></figcaption></figure>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
                 </li>
             <?php endforeach; ?>
         </ul>

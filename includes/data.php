@@ -52,12 +52,12 @@ $clans = [
     ['name' => 'Volcanic', 'color' => '#e33743', 'route' => [['3132, 30306, 11', null]],
      'team' => [['Alolan Marowak', 'Fogo / Sombrio', 'alolan-marowak', ['TM Shiny Honchkrow', 'shiny-honchkrow', false]], ['Mega Houndoom', 'Fogo', 'mega-houndoom', ['Alolan Golem', 'alolan-golem', false]], ['Hisuian Arcanine', 'Fogo', 'hisuian-arcanine', ['TM Shiny Marowak', 'shiny-marowak', true]]]],
     ['name' => 'Orebound', 'color' => '#d8ad7b', 'route' => [['3618, 30065, 9', null]],
-     'team' => [['Crystal Onix TM', 'Pedra', 'crystal-onix', ['TM Shiny Machamp', 'shiny-machamp', false]], ['Shiny Magcargo TM', 'Pedra', 'shiny-magcargo', ['TM Shiny Marowak', 'shiny-marowak', true]], ['Ursaluna (T1H)', 'Terra', 'ursaluna', ['Shiny Tangela', 'shiny-tangela', false]]]],
+     'team' => [['Crystal Onix TM', 'Pedra', 'crystal-onix', ['TM Shiny Machamp', 'shiny-machamp', false]], ['Shiny Magcargo TM', 'Pedra', 'shiny-magcargo', ['TM Shiny Marowak', 'shiny-marowak', true]], ['Ursaluna (T1H)', 'Terra', 'ursaluna', ['TM Shiny Venusaur', 'shiny-venusaur', false]]]],
     ['name' => 'Psycraft', 'color' => '#f69bd4', 'route' => [['2897, 30517, 9', null]],
      'team' => [['Mega Altaria TM Fada', 'Fada', 'mega-altaria', ['TM Shiny Tentacruel', 'shiny-tentacruel', false]], ['Metagross', 'Aço', 'metagross', ['TM Shiny Charizard', 'shiny-charizard', false]], ['Wyrdeer', 'Psíquico', 'wyrdeer', ['TM Shiny Honchkrow', 'shiny-honchkrow', true]]]],
     ['name' => 'Raibolt', 'color' => '#ffd54f', 'route' => [['2641, 30362, 6', 'Dentro do Farol de Olivine. Clique com o botão direito na porta.']],
      'screenshot' => 'https://prnt.sc/jpBY6x2QU6Dm',
-     'team' => [['Shiny Lanturn', 'Água / Elétrico', 'shiny-lanturn', ['Shiny Tangela', 'shiny-tangela', true]], ['Shiny Zebstrika', 'Elétrico', 'shiny-zebstrika', ['TM Shiny Marowak', 'shiny-marowak', false]], ['Shiny Rotom Frost', 'Gelo', 'shiny-rotom-frost', ['TM Shiny Charizard', 'shiny-charizard', false]]]],
+     'team' => [['Shiny Lanturn', 'Água / Elétrico', 'shiny-lanturn', ['TM Shiny Venusaur', 'shiny-venusaur', true]], ['Shiny Zebstrika', 'Elétrico', 'shiny-zebstrika', ['TM Shiny Marowak', 'shiny-marowak', false]], ['Shiny Rotom Frost', 'Gelo', 'shiny-rotom-frost', ['TM Shiny Charizard', 'shiny-charizard', false]]]],
     ['name' => 'Wingeon', 'color' => '#82d6f5', 'route' => [['3546, 30009, 3', null]],
      'team' => [['Mega Charizard X', 'Dragão', 'mega-charizard-x', ['TM Altaria Dragão', 'altaria', true]], ['Aerodactyl', 'Pedra', 'aerodactyl', ['TM Shiny Eelektross', 'shiny-eelektross', false]], ['Shiny Mantine', 'Água', 'shiny-mantine', ['TM Shiny Raichu', 'shiny-raichu', false]]]],
     ['name' => 'Naturia', 'color' => '#83dd89', 'route' => [['2397, 30052, 9', 'Na entrada da cachoeira.']],
@@ -70,7 +70,7 @@ $clans = [
     ['name' => 'Seavell', 'color' => '#79bcff', 'route' => [['3356, 29970, 9', 'Use Cut na entrada.'], ['3373, 30013, 7', 'Depois, siga até o NPC.']],
      'team' => [['Shiny Lapras', 'Água', 'shiny-lapras', ['TM Shiny Eelektross', 'shiny-eelektross', false]], ['Shiny Kingdra', 'Água / Dragão', 'shiny-kingdra', ['TM Altaria Dragão', 'altaria', false]], ['TM Milotic', 'Água', 'milotic', ['TM Shiny Raichu', 'shiny-raichu', true]]]],
     ['name' => 'Gardestrike', 'color' => '#f3a177', 'route' => [['2328, 30446, 5', 'Dentro do Safari de Johto.']],
-     'team' => [['Shiny Heracross', 'Lutador', 'shiny-heracross', ['TM Shiny Gallade', 'shiny-gallade', false]], ['Bloodmoon Ursaluna', 'Terra', 'bloodmoon-ursaluna', ['Shiny Tangela', 'shiny-tangela', true]], ['TM Mega Lucario Lutador', 'Lutador', 'mega-lucario', ['TM Elite Pato', 'elite-farfetchd', false]]]],
+     'team' => [['Shiny Heracross', 'Lutador', 'shiny-heracross', ['TM Shiny Gallade', 'shiny-gallade', false]], ['Bloodmoon Ursaluna', 'Terra', 'bloodmoon-ursaluna', ['TM Shiny Venusaur', 'shiny-venusaur', true]], ['TM Mega Lucario Lutador', 'Lutador', 'mega-lucario', ['TM Elite Pato', 'elite-farfetchd', false]]]],
 ];
 
 $part1Rewards = [
@@ -174,8 +174,17 @@ $hqTeams = [
 $laterParts = [
     ['number' => 7, 'title' => 'Dungeons dos dez clãs',
      'intro' => 'Depois do quartel-general, acompanhe a passagem pelo complexo dos Laboratórios dos Megas, onde ficam as dungeons dos clãs.',
-     'labs' => [['Volcanic', 'a', '9:04:00'], ['Seavell', 'a', '10:00:00'], ['Wingeon', 'b', '1:04:00'], ['Raibolt', 'b', '2:09:00'], ['Ironhard', 'b', '2:35:00'],
-                ['Psycraft', 'b', '3:14:00'], ['Orebound', 'b', '4:06:00'], ['Malefic', 'b', '4:32:00'], ['Gardestrike', 'b', '4:58:00'], ['Naturia', 'b', '5:11:00']],
+     // [clã, vod, tempo, speedsters indicados (alternativas)]
+     'labs' => [['Volcanic', 'a', '9:04:00', [['Sudowoodo', 'sudowoodo']]],
+                ['Seavell', 'a', '10:00:00', [['Boltund', 'boltund']]],
+                ['Wingeon', 'b', '1:04:00', [['Boltund', 'boltund']]],
+                ['Raibolt', 'b', '2:09:00', [['Golden Steelix', 'golden-mega-steelix']]],
+                ['Ironhard', 'b', '2:35:00', [['Shiny Gengar', 'shiny-gengar'], ['Golden Steelix', 'golden-mega-steelix']]],
+                ['Psycraft', 'b', '3:14:00', [['Liepard', 'liepard']]],
+                ['Orebound', 'b', '4:06:00', [['Golden Steelix', 'golden-mega-steelix']]],
+                ['Malefic', 'b', '4:32:00', [['Golden Steelix', 'golden-mega-steelix'], ['Liepard', 'liepard']]],
+                ['Gardestrike', 'b', '4:58:00', [['Shiny Swellow', 'shiny-swellow']]],
+                ['Naturia', 'b', '5:11:00', [['Shiny Swellow', 'shiny-swellow']]]],
      'encounters' => [['title' => 'Laboratórios dos Megas', 'description' => 'Siga pelos corredores até os terminais dos clãs. A entrada do laboratório Volcanic informa que você pode levar apenas um Pokémon.', 'vod' => ['a', '9:00:49'], 'hyoo' => 'TjTrf-9yW40']]],
     ['number' => 8, 'title' => 'Executivos da Equipe Rocket',
      'intro' => 'Acompanhe os quatro duelos individuais no quartel-general. Os vídeos do Hyoo mostram esses confrontos com T2.',
@@ -191,7 +200,7 @@ $laterParts = [
         ],
         'Proton' => [
             ['Shiny Mega Aggron', 'shiny-mega-aggron', 'TM Shiny Charizard', 'shiny-charizard'],
-            ['Shiny Mega Swampert', 'shiny-mega-swampert', 'Shiny Tangela', 'shiny-tangela'],
+            ['Shiny Mega Swampert', 'shiny-mega-swampert', 'TM Shiny Venusaur', 'shiny-venusaur'],
             ['Shiny Slaking', 'shiny-slaking', 'TM Shiny Machamp', 'shiny-machamp'],
             ['Shiny Mega Pidgeot', 'shiny-mega-pidgeot', 'TM Shiny Raichu', 'shiny-raichu'],
             ['Shiny Mega Scrafty', 'shiny-scrafty', 'Shiny Togekiss', 'shiny-togekiss'],
@@ -228,7 +237,7 @@ $laterParts = [
             ['Shiny Mega Gengar', 'shiny-mega-gengar', 'TM Alolan Raticate', 'alolan-raticate'],
             ['Shiny Kangaskhan', 'shiny-kangaskhan', 'TM Shiny Machamp', 'shiny-machamp'],
             ['Shiny Mega Golurk', 'shiny-golurk', 'TM Shiny Honchkrow', 'shiny-honchkrow'],
-            ['Shiny Rhyperior', 'shiny-rhyperior', 'Shiny Tangela', 'shiny-tangela'],
+            ['Shiny Rhyperior', 'shiny-rhyperior', 'TM Shiny Venusaur', 'shiny-venusaur'],
         ],
         'Batalha contra Mewtwo' => [
             ['Mewtwo', 'mewtwo', 'TM Shiny Honchkrow', 'shiny-honchkrow'],

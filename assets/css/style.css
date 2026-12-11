@@ -164,10 +164,6 @@ button { font: inherit; color: inherit; }
 .caret { margin-left: 2px; color: var(--cyan); animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; animation: rise .8s .4s var(--ease) both; }
-.hero-stats { list-style: none; display: flex; flex-wrap: wrap; gap: 28px; margin: 44px 0 0; padding: 0; animation: rise .8s .5s var(--ease) both; }
-.hero-stats li { display: grid; }
-.hero-stats strong { font-family: var(--display); font-size: 34px; line-height: 1; color: #fff; }
-.hero-stats span { font-size: 13px; color: var(--muted); }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 
 .hero-orbit { position: relative; aspect-ratio: 1; width: min(100%, 460px); justify-self: center; animation: rise 1s .3s var(--ease) both; }
@@ -394,8 +390,16 @@ button { font: inherit; color: inherit; }
 .lab span { display: grid; line-height: 1.2; min-width: 0; overflow-wrap: anywhere; }
 .lab small { color: var(--muted); font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
 .lab-arrow { margin-left: auto; color: var(--muted); transition: transform .3s var(--spring), color .2s; }
-.lab:hover { box-shadow: 0 10px 30px -10px var(--c); border-color: var(--c); }
-.lab:hover .lab-arrow { transform: translate(3px, -3px); color: var(--c); }
+.lab-card { display: grid; grid-template-rows: auto 1fr; min-width: 0; border-radius: 14px; border: 1px solid var(--line-soft); border-bottom: 2px solid var(--c); background: var(--surface); overflow: hidden; transition: box-shadow .3s, border-color .3s; }
+.lab-card:hover { box-shadow: 0 10px 30px -10px var(--c); border-color: var(--c); }
+.lab-card .lab { border: 0; border-radius: 0; background: color-mix(in srgb, var(--c) 10%, transparent); }
+.lab-speed { display: grid; align-content: center; gap: 6px; padding: 10px 12px 14px; }
+.lab-speed-label { margin: 0; font-family: var(--display); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-align: center; }
+.lab-speed-row { display: flex; justify-content: center; align-items: center; gap: 6px; }
+.lab-mon { display: grid; justify-items: center; gap: 4px; margin: 0; min-width: 0; }
+.lab-mon figcaption { font-size: 12px; font-weight: 600; line-height: 1.2; text-align: center; }
+.lab-or { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+.lab-card:hover .lab-arrow { transform: translate(3px, -3px); color: var(--c); }
 .final-clash { display: flex; justify-content: center; align-items: center; gap: 24px; padding: 30px 0; }
 .final-clash .float-sprite { width: 150px; height: 150px; }
 .clash-side { display: grid; justify-items: center; gap: 10px; margin: 0; }
