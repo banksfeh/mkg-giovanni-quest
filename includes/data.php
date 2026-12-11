@@ -118,8 +118,8 @@ $league = [
         ['Shiny Mega Froslass', 'Shiny Mega Gyarados', 'red-mega-gyarados'],
         ['Shiny Mega Clefable', 'Shiny Mega Blastoise']]],
     ['name' => 'Carr', 'matchups' => [
-        ['Shiny Mega Skarmory', 'Shiny Mega Charizard Y'],
-        ['Shiny Mega Excadrill', 'Shiny Mega Charizard X'],
+        ['Shiny Mega Skarmory', 'Shiny Mega Charizard X'],
+        ['Shiny Mega Excadrill', 'Shiny Mega Charizard Y'],
         ['Shiny Mega Barbaracle', 'Shiny Mega Venusaur']]],
     ['name' => 'Orm', 'matchups' => [
         ['Shiny Mega Victreebel', 'Shiny Mega Blaziken'],

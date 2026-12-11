@@ -191,7 +191,10 @@ button { font: inherit; color: inherit; }
 .timeline::before { content: ""; position: absolute; left: 23px; top: 0; bottom: 0; width: 2px; background: linear-gradient(var(--purple), var(--cyan), var(--pink)); opacity: .35; }
 .timeline-fill { position: absolute; left: 23px; top: 0; width: 2px; height: 100%; transform: scaleY(var(--tp, 0)); transform-origin: top; pointer-events: none; background: linear-gradient(var(--cyan), var(--purple)); box-shadow: 0 0 12px var(--cyan); }
 .part { position: relative; padding: 96px 0 40px; }
-.part > * + * { margin-top: 28px; }
+/* espaço padrão entre blocos de uma parte (vence o margin: 0 dos componentes) */
+.part > * + *:not(.block-title):not(.block-sub) { margin-top: 28px !important; }
+.part > .block-sub + * { margin-top: 20px !important; }
+.part > .shop-tabs + .shop { margin-top: 14px !important; }
 .part-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 20px; position: relative; }
 .part-node { position: absolute; left: -72px; top: 0; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; border: 1px solid var(--line);
     background: #1a1530; font-family: var(--display); font-weight: 700; color: #d8b4fe; transition: all .4s var(--spring);
@@ -209,7 +212,8 @@ button { font: inherit; color: inherit; }
 
 .block-title { margin-top: 56px !important; font-size: 24px; display: flex; align-items: center; gap: 12px; }
 .block-title::before { content: ""; width: 18px; height: 3px; border-radius: 2px; background: var(--grad); }
-.block-sub { color: var(--muted); margin-top: 8px !important; }
+.block-sub { color: var(--muted); margin-top: 28px !important; }
+.block-title + .block-sub { margin-top: 8px !important; }
 
 /* Estatísticas */
 .stat-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -545,3 +549,5 @@ html:has(.player[open]) { overflow: hidden; }
 
 /* Performance: pausa animações das partes fora da tela */
 .part.offscreen *, .hero.offscreen * { animation-play-state: paused !important; }
+.dungeon-loc + .steps { margin-top: 14px; }
+.speed-row + .speed-row { margin-top: 10px; }
