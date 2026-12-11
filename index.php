@@ -62,8 +62,8 @@ $v = function (string $file) { return $file . '?v=' . filemtime(__DIR__ . '/' . 
             <div class="orbit-core"><img src="<?= img('mkg-logo.svg') ?>" alt=""></div>
             <div class="orbit orbit-1"><img src="<?= img('mewtwo.png') ?>" alt=""></div>
             <div class="orbit orbit-2"><img src="<?= img('celebi.png') ?>" alt=""></div>
-            <div class="orbit orbit-3"><img src="<?= img('heatran.png') ?>" alt=""></div>
-            <div class="orbit orbit-4"><img src="<?= img('mega-charizard-x.png') ?>" alt=""></div>
+            <div class="orbit orbit-3"><img src="<?= img('mew.png') ?>" alt=""></div>
+            <div class="orbit orbit-4"><img src="<?= img('persian.png') ?>" alt=""></div>
             <span class="ring-deco r1"></span><span class="ring-deco r2"></span>
         </div>
     </div>

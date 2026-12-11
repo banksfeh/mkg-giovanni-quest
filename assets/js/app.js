@@ -158,19 +158,32 @@
         var drawP = function () {
             if (!heroVisible) return;
             px.clearRect(0, 0, W, H);
-            for (var i = 0; i < pts.length; i++) {
-                var p = pts[i];
-                var dx = p.x - mouse.x, dy = p.y - mouse.y, dm = Math.sqrt(dx * dx + dy * dy);
-                if (dm < 120 * devicePixelRatio) { p.x += dx / dm * 1.6; p.y += dy / dm * 1.6; } // foge do mouse
+            var i, j, p, q, dx, dy, d2, link2 = link * link, flee2 = Math.pow(120 * devicePixelRatio, 2);
+            // move os pontos
+            for (i = 0; i < pts.length; i++) {
+                p = pts[i];
+                dx = p.x - mouse.x; dy = p.y - mouse.y; d2 = dx * dx + dy * dy;
+                if (d2 < flee2) { var dm = Math.sqrt(d2) || 1; p.x += dx / dm * 1.6; p.y += dy / dm * 1.6; } // foge do mouse
                 p.x += p.vx; p.y += p.vy;
                 if (p.x < 0 || p.x > W) p.vx *= -1;
                 if (p.y < 0 || p.y > H) p.vy *= -1;
-                px.beginPath(); px.arc(p.x, p.y, p.r, 0, 7); px.fillStyle = i % 3 ? '#a855f7' : '#22e5ff'; px.fill();
-                for (var j = i + 1; j < pts.length; j++) {
-                    var q = pts[j], d = Math.hypot(p.x - q.x, p.y - q.y);
-                    if (d < link) { px.strokeStyle = 'rgba(168,85,247,' + (1 - d / link) * .35 + ')'; px.lineWidth = devicePixelRatio * .6; px.beginPath(); px.moveTo(p.x, p.y); px.lineTo(q.x, q.y); px.stroke(); }
+            }
+            // linhas agrupadas em 4 níveis de opacidade: 4 traços por quadro em vez de um por linha
+            var buckets = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];
+            for (i = 0; i < pts.length; i++) {
+                p = pts[i];
+                for (j = i + 1; j < pts.length; j++) {
+                    q = pts[j]; dx = p.x - q.x; dy = p.y - q.y; d2 = dx * dx + dy * dy;
+                    if (d2 < link2) { var b = buckets[Math.min(3, Math.floor(Math.sqrt(d2) / link * 4))]; b.moveTo(p.x, p.y); b.lineTo(q.x, q.y); }
                 }
             }
+            px.lineWidth = devicePixelRatio * .6;
+            for (i = 0; i < 4; i++) { px.strokeStyle = 'rgba(168,85,247,' + ((1 - (i + .5) / 4) * .35).toFixed(3) + ')'; px.stroke(buckets[i]); }
+            // pontos, um traço por cor
+            var purple = new Path2D(), cyan = new Path2D();
+            for (i = 0; i < pts.length; i++) { p = pts[i]; var t = i % 3 ? purple : cyan; t.moveTo(p.x + p.r, p.y); t.arc(p.x, p.y, p.r, 0, 7); }
+            px.fillStyle = '#a855f7'; px.fill(purple);
+            px.fillStyle = '#22e5ff'; px.fill(cyan);
             requestAnimationFrame(drawP);
         };
     }
@@ -197,6 +210,12 @@
         });
     }, { rootMargin: '0px 0px -10% 0px' });
     $$('[data-reveal], .path-step').forEach(function (el) { io.observe(el); });
+
+    /* Performance: pausa as animações das seções que estão fora da tela */
+    var pauseIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { en.target.classList.toggle('offscreen', !en.isIntersecting); });
+    }, { rootMargin: '200px 0px' });
+    $$('.part, .hero').forEach(function (el) { el.classList.add('offscreen'); pauseIO.observe(el); });
     // contadores do hero aparecem logo de cara
     setTimeout(function () { $$('.hero [data-count]').forEach(function (c) { c.dataset.counted = 1; countUp(c); }); }, 600);
 
@@ -309,13 +328,14 @@
     /* ================= Topo: rolagem, parte ativa, linha do tempo ================= */
     var topbar = $('.topbar'), bar = $('.scroll-bar span'), timeline = $('.timeline');
     var parts = $$('.part'), navLinks = $$('.topnav a'), ticking = false;
+    var tfill = document.createElement('div'); tfill.className = 'timeline-fill'; tfill.setAttribute('aria-hidden', 'true'); timeline.prepend(tfill);
     function onScroll() {
         ticking = false;
         var y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
         topbar.classList.toggle('scrolled', y > 20);
         bar.style.setProperty('--p', max > 0 ? y / max : 0);
         var tr = timeline.getBoundingClientRect();
-        timeline.style.setProperty('--tp', Math.min(Math.max((innerHeight * .5 - tr.top) / tr.height, 0), 1));
+        tfill.style.setProperty('--tp', Math.min(Math.max((innerHeight * .5 - tr.top) / tr.height, 0), 1));
         var mark = innerHeight * .4, active = null;
         parts.forEach(function (p) { var r = p.getBoundingClientRect(); if (r.top < mark) active = p; p.classList.toggle('in-view', r.top < mark && r.bottom > mark); });
         navLinks.forEach(function (a) {
