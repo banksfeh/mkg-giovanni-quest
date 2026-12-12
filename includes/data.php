@@ -182,7 +182,7 @@ $laterParts = [
                 ['Ironhard', 'b', '2:35:00', [['Shiny Gengar', 'shiny-gengar'], ['Golden Steelix', 'golden-mega-steelix']]],
                 ['Psycraft', 'b', '3:14:00', [['Liepard', 'liepard']]],
                 ['Orebound', 'b', '4:06:00', [['Golden Steelix', 'golden-mega-steelix']]],
-                ['Malefic', 'b', '4:32:00', [['Golden Steelix', 'golden-mega-steelix'], ['Liepard', 'liepard']]],
+                ['Malefic', 'b', '4:32:00', [['Liepard', 'liepard']]],
                 ['Gardestrike', 'b', '4:58:00', [['Shiny Swellow', 'shiny-swellow']]],
                 ['Naturia', 'b', '5:11:00', [['Shiny Swellow', 'shiny-swellow']]]],
      'encounters' => [['title' => 'Laboratórios dos Megas', 'description' => 'Siga pelos corredores até os terminais dos clãs. A entrada do laboratório Volcanic informa que você pode levar apenas um Pokémon.', 'vod' => ['a', '9:00:49'], 'hyoo' => 'TjTrf-9yW40']]],
